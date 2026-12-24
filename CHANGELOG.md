@@ -13,6 +13,15 @@ refactors, and packaging work across many pre-release forks). What you get here 
   the latest release.
 - The **user-facing** highlights for that release, copied into each GitHub Release's notes.
 
+## 16.0.2
+
+- The Control Panel menu no longer loops forever when it has no keyboard input, and `ChromeWalk.cmd` followed by a
+  command now runs that command, the same as `cw`.
+- Cross-browser testing and rendering can no longer hang on a browser engine that stops responding. The stuck page is
+  reported as failed, the browser is restarted and the run continues. Two new options change the time limits:
+  `--unit-timeout` (one page) and `--run-timeout` (the whole run).
+- Same 35 MCP tools.
+
 ## 16.0.1
 
 **Updates are signed with a new key; this release is needed once to keep receiving automatic updates. Install it from
