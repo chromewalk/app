@@ -1,5 +1,7 @@
 # ChromeWalk
 
+[![chromewalk/app MCP server](https://glama.ai/mcp/servers/chromewalk/app/badges/score.svg)](https://glama.ai/mcp/servers/chromewalk/app)
+
 **A real, private browser your AI can use, running on your own computer.**
 
 Ask your AI assistant to open a page, check a site or collect data, and ChromeWalk does it in its own
