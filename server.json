@@ -3,7 +3,7 @@
   "name": "io.github.chromewalk/chromewalk",
   "title": "ChromeWalk",
   "description": "Local browser automation for AI agents: real-browser fetch, capture, smoke tests, cross-engine QA.",
-  "version": "16.0.2",
+  "version": "16.1.0",
   "repository": {
     "url": "https://github.com/chromewalk/app",
     "source": "github"
@@ -12,7 +12,7 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/chromewalk/app/releases/download/v16.0.2/ChromeWalk-Claude-Extension.mcpb",
+      "identifier": "https://github.com/chromewalk/app/releases/download/v16.1.0/ChromeWalk-Claude-Extension.mcpb",
       "transport": {
         "type": "stdio"
       },
@@ -29,7 +29,7 @@
           "isRequired": false
         }
       ],
-      "fileSha256": "d488bfa22868c421f08e904ccc991524fc6f869cf3b763f5e5d4629a341029cd"
+      "fileSha256": "03de88db81bfe4f9cb54c1ba03a8b9f00d34f9a480b30eee628ede7c6fe42170"
     }
   ],
   "_meta": {

@@ -13,6 +13,52 @@ refactors, and packaging work across many pre-release forks). What you get here 
   the latest release.
 - The **user-facing** highlights for that release, copied into each GitHub Release's notes.
 
+## 16.1.0
+
+Some checks that passed before may now fail, because they were missing real problems. After updating, run your
+checks again and look at anything that turns red: it is most likely a real difference that was not reported before.
+
+The main fixes:
+
+- **Page comparison is stricter and steadier.** Comparing two versions of a page now looks at many more styles
+  (rounded corners, outlines, letter spacing, opacity, shadows and more), sees small colour changes, and notices
+  when a page got longer or shorter. At the same time, an unchanged page is much less likely to fail because of a
+  spinner, a background request or a slow load.
+- **Staging against live works out of the box.** Two pages with the same path on different hosts are compared as
+  the same page.
+- **Visual baselines catch local changes.** One clearly changed area (about 45 x 45 pixels or more) now fails a page even when the rest of the
+  page is unchanged. `--no-region-gate` turns this off.
+- **Smoke tests catch more.** Content that overflows inside clipped cards and script errors that fire just after
+  load are reported. A misspelled check name in a test suite stops the run instead of being skipped.
+- **A mistyped saved login stops the run.** If the saved session you name does not exist, the tool says so and
+  stops, instead of testing the signed-out page and reporting success.
+- **Fewer false alarms.** Sites behind common bot-protection scripts are no longer reported as blocked, valid HTTPS
+  sites are no longer reported as broken on PCs with a missing root certificate, and accessibility contrast checks
+  raise fewer wrong errors.
+- **Licence and updates.** A network sign-in page or firewall can no longer remove a valid licence, a key that
+  could not be checked at first start is retried by itself, and update messages say what to do on your system.
+- **Privacy.** Logs and saved file names now mask the passwords, tokens and keys ChromeWalk recognises in URLs.
+
+What changes for you:
+
+- Some commands now return an error code where they used to report success: a refused licence key, a client
+  configuration that could not be written, a list fetch with failed pages, a render whose page did not load.
+- Saved baselines of pages with endless animations (visual or compare), and compare baselines of pages that keep
+  sending requests, can differ once. Save those baselines again if they do.
+- Fetching a page through your AI app now returns the start of the page text directly (about 4,000
+  characters), with the path of a file that holds all of it.
+- HAR files from webinspect no longer include response bodies; add `--har-bodies` to keep them.
+- Steps that need you at the keyboard (signing in by hand) must be started from a terminal.
+
+New options:
+
+- `--run-timeout` on smoke, flow, dump, harvest, design and audit: one time limit for the whole run. When it
+  passes, the run stops and keeps the results it has.
+- compare: `--session`, `--session-a`, `--session-b`, `--auth-a`, `--auth-b` to compare signed-in pages, with a
+  different login on each side if needed.
+- baseline `--no-region-gate`, webinspect `--har-bodies`.
+- Same 35 MCP tools.
+
 ## 16.0.2
 
 - The Control Panel menu no longer loops forever when it has no keyboard input, and `ChromeWalk.cmd` followed by a

@@ -51,7 +51,7 @@ chromewalk warm https://staging.example.com/login --save-session acct
 chromewalk xengine suite.json --session acct --json
 ```
 Do not type the user's password for them and never try to defeat a CAPTCHA or MFA prompt. If the
-session file is missing the run exits 2 `missing_session`; unreadable is `bad_session`. Tell the user to
+session file is missing the run exits 2 `session_missing`; unreadable is `session_unreadable`. Tell the user to
 re-run `warm`. `--session-domain REGEX` limits which cookie domains are saved.
 
 ### Token apps
@@ -86,7 +86,7 @@ Use staging or a test account.
 | 3 | the gate failed: functional failures, render gate, or divergence with `--fail-on-divergence` |
 | 5 | an engine could not be launched and nothing failed for real: retry, then `chromewalk-troubleshooting` |
 | 4 | license |
-| 2 | usage (`bad_args`, `bad_suite`, `missing_session`, `bad_session`, `bad_local_storage_file`, `bad_prehook`) |
+| 2 | usage (`bad_args`, `bad_suite`, `session_missing`, `session_unreadable`, `bad_local_storage_file`, `bad_prehook`) |
 | 6 | MCP only: timed out / cancelled (default budget 900 s) |
 
 ## Typical sequence for "does it work in Safari?"
